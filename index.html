@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ceramic Façade — Elena Endiuskina</title>
+<meta name="description" content="A ceramic façade for housing in Dessau that folds into public seating. An architectural study by Elena Endiuskina.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;--ink:#141a17;--sea:#004f54;--cream:#ede9cb;--red:#d63824;--g:5vw}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.5 'Helvetica Neue',Arial,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer}button{background:none;border:none;font:inherit;padding:0}
+header,nav,.row,footer,.tools{display:flex;align-items:center;justify-content:space-between;gap:2vw}
+header,footer{margin:0 var(--g);padding:24px 0;border-bottom:1px solid}
+header,small,figcaption,footer,.tools,.tag{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:600}
+.brand{display:flex;align-items:center;gap:12px}.brand:before{content:'';width:34px;height:34px;border-radius:50%;background:repeating-radial-gradient(circle at 38% 64%,var(--red) 0 2px,transparent 2px 3px)}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero{margin:2vw var(--g) 3vw;display:grid;grid-template-columns:45% 55%;background:var(--sea);color:var(--cream);overflow:hidden;position:relative}
+.intro{padding:3vw;display:flex;flex-direction:column;justify-content:space-between;gap:40px;position:relative;z-index:1}
+.art{overflow:hidden;position:relative;min-height:min(62vw,max(54vw,84vh))}
+.art img{position:absolute;width:105.5%;left:-2.75%;top:50%;transform:translateY(-42.5%)}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:500;line-height:.96;letter-spacing:-.055em}
+h1{font-size:8.6vw}h1:after{content:'';display:inline-block;background:var(--red);width:.16em;height:.16em;border-radius:50%;margin-left:.06em}
+.intro p{font-size:clamp(17px,1.55vw,28px);max-width:23em;margin:2vw 0}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:24px;background:var(--cream);color:var(--sea);padding:15px 22px;font-size:15px;font-weight:bold}
+.cta:hover{background:#82c8c5}.cta svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+section:not(.hero){padding:5vw var(--g);border-top:1px solid}
+.story{display:grid;grid-template-columns:20% 39% 41%;align-items:start}
+h2{font-size:5.7vw}h3{font-size:3vw;margin-bottom:1em}.tag{display:block;color:var(--sea);padding-top:8px}.tag:before{content:'';display:inline-block;width:10px;height:10px;background:var(--red);border-radius:50%;margin-right:10px}
+p{max-width:40em}small{display:block;margin-top:24px}
+#verb{background:#82c8c5}#form{display:grid;grid-template-columns:35% 61%;gap:4%;background:var(--sea);color:var(--cream)}
+#form .tag{color:inherit}#form h2{margin:32px 0}dl{margin:36px 0}dl div{display:flex;justify-content:space-between;border-top:1px solid #82c8c5;padding:10px 0}dd{font-variant-numeric:tabular-nums}
+.stage{background:#e5e3d3;color:var(--ink);position:relative;align-self:center}
+model-viewer{display:block;width:100%;height:clamp(440px,47vw,780px);--poster-color:transparent;--progress-bar-color:var(--red);background:repeating-radial-gradient(circle at 45% 35%,transparent 0 7px,#004f5410 7px 8px)}
+model-viewer:not(:defined){background:url(two.webp) center/contain no-repeat}model-viewer:not(:defined)>*{display:none}
+.tools{padding:16px;flex-wrap:wrap;font-size:11px;letter-spacing:.06em}.tools button{border-bottom:1px solid}.tools button:hover{color:var(--sea)}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lines line{stroke:#004f54;stroke-width:1.4}#lines text{font:bold 12px Arial;fill:var(--cream);text-anchor:middle}#lines rect{fill:var(--sea)}
+[ar-status=session-started] #lines,[hidden]{display:none!important}
+#info{font-size:15px;margin-top:16px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:3vw;margin-top:4vw}.gallery img{width:100%;display:block}.gallery a{display:block;overflow:hidden}.gallery img:hover{filter:brightness(.94)}figcaption{padding:14px 0}
+#codex{background:var(--ink);color:var(--cream)}#codex .tag{color:inherit}#codex h3{margin:0 0 12px;font-size:26px}#codex p+p{margin-top:20px}
+footer{border:0;flex-wrap:wrap}
+@media(max-width:760px){
+header{align-items:start;gap:14px;flex-direction:column;padding:15px 0}nav{width:100%;flex-wrap:wrap;font-size:10px;letter-spacing:.04em}
+.hero{display:flex;flex-direction:column-reverse;margin:4vw var(--g)}.art{min-height:104vw}.intro{padding:6vw;gap:18px}.intro p{margin:18px 0}.intro>span:last-child{display:none}h1{font-size:15vw}h2{font-size:12vw}h3{font-size:8vw}
+section:not(.hero){padding:10vw var(--g)}.story,#form,.gallery{grid-template-columns:1fr;gap:24px}body{font-size:17px}
+#form h2{margin:20px 0}.tools{font-size:10px;padding:12px 8px}model-viewer{height:110vw}.gallery{margin-top:30px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body id="title">
+<header><a href="#title" class="brand">Elena Endiuskina</a><nav><a href="#place">The place</a><a href="#verb">The verb</a><a href="#form">The form</a><a href="#images">Images</a><a href="#codex">Codex</a></nav></header>
+<main>
+<section class="hero"><div class="intro"><span class="tag" style="color:inherit">Dessau, Germany &nbsp; / &nbsp; WS 26–27</span>
+<div><h1>Ceramic<br>Façade</h1><p>A housing façade that folds out to give passersby a place to sit.</p>
+<a class="cta" href="#form"><svg viewBox="0 0 24 24"><path d="M12 1 22 6.5V18L12 23 2 18V6.5ZM2 6.5 12 12 22 6.5M12 12V23"/></svg>Explore in 3D <span>↓</span></a></div>
+<span class="tag" style="color:inherit">AI Ceramic &nbsp; / &nbsp; Hochschule Anhalt</span></div>
+<div class="art"><img src="one.webp" alt="Terracotta housing façade with people seated along its base, framed by turquoise rings"></div></section>
+<section class="story" id="place"><span class="tag">01 / The place</span><h2>Dessau</h2><div><p>In central Dessau, a paved path runs between bicycle racks and a clipped hedge. People have reasons to stop here, to unlock a bike or wait for transport. Where could they sit while they wait?</p><small>51.836894° N &nbsp; 12.245300° E</small></div></section>
+<section class="story" id="verb"><span class="tag">02 / The verb</span><h2>To sit</h2><p>At the foot of the building, the wall curves out towards the street. Each bay offers a seat with the wall at your back and a view of the path. Two people can sit side by side or leave a bay between them.</p></section>
+<section id="form"><div><span class="tag">03 / The form</span><h2>One fold,<br>two uses</h2><p>On the upper floors, the ceramic surface curls around each window. At street level the same curve stretches down and turns out to form a seat.</p>
+<dl><div><dt>Height</dt><dd>18.00 m</dd></div><div><dt>Width</dt><dd>14.91 m</dd></div><div><dt>Depth</dt><dd>11.14 m</dd></div></dl>
+<button class="cta" id="ar"><svg viewBox="0 0 24 24"><path d="M2 8V2H8M16 2H22V8M22 16V22H16M8 22H2V16M12 5 18 9V16L12 19 6 16V9ZM6 9 12 12 18 9M12 12V19"/></svg>View in your space</button>
+<p id="info" role="status">Fixed scale · 1:1 on supported phones</p></div>
+<div class="stage">
+<model-viewer id="model" src="model.glb?v=18m" poster="two.webp" alt="Three-dimensional model of the folded ceramic façade" camera-controls camera-orbit="-32deg 74deg 115%" exposure="0.55" shadow-intensity="1" touch-action="pan-y" ar ar-scale="fixed" ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
+<span slot="ar-button" hidden></span><svg id="lines" aria-hidden="true"></svg></model-viewer>
+<div class="tools">Drag to rotate<button id="dims" aria-pressed="true">Hide dimensions</button><button id="reset">Reset view ↺</button></div></div></section>
+<section id="images"><span class="tag">04 / Images</span><div class="gallery">
+<figure><a href="one.webp"><img src="one.webp" width="832" height="1248" style="height:auto" alt="Full project poster by Elena Endiuskina"></a><figcaption>01 &nbsp; / &nbsp; Street elevation ↗</figcaption></figure>
+<figure><a href="two.webp"><img src="two.webp" width="864" height="1152" style="height:auto" alt="Ivory model showing the corner and fine horizontal ridges of the façade"></a><figcaption>02 &nbsp; / &nbsp; Corner study ↗</figcaption></figure></div></section>
+<section id="codex" class="story"><span class="tag">05 / Codex</span><h2>Codex</h2><div><h3>Rules for the façade</h3><p>01 &nbsp; Start with a single window bay. Draw the ceramic edge into a point above the opening.</p><p>02 &nbsp; Repeat the bay across the wall. Let adjacent curves meet between windows.</p><p>03 &nbsp; Lengthen the ground-floor bay. Turn its lower edge towards the pavement to make a seat.</p></div></section></main>
+<footer><span>Elena Endiuskina</span><span>Hochschule Anhalt · WS 26/27</span><a href="#title">Back to top ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id), m=$('model'), lines=$('lines'), info=$('info');
+const fail=()=>info.textContent='The 3D model could not load. Check your connection and reload the page.';
+m.addEventListener('error',fail);
+$('ar').onclick=async()=>{
+ if(!m.loaded){info.textContent='Wait for the 3D model to load, then tap again.';return}
+ if(!m.canActivateAR){info.textContent='Open this page in Safari on an AR-capable iPhone or Chrome on an AR-capable Android phone.';return}
+ try{await m.activateAR()}catch{info.textContent='AR could not start. Check camera access and try again.'}
+};
+m.addEventListener('ar-status',e=>{if(e.detail.status==='failed')info.textContent='AR is unavailable on this device.'});
+$('reset').onclick=()=>{if(m.loaded){m.cameraOrbit='-32deg 74deg 115%';m.cameraTarget='auto auto auto';m.fieldOfView='auto';m.jumpCameraToGoal()}};
+$('dims').onclick=()=>{let on=lines.toggleAttribute('hidden');$('dims').textContent=on?'Show dimensions':'Hide dimensions';$('dims').setAttribute('aria-pressed',String(!on));draw()};
+let size,center;
+function draw(){
+ if(!size||lines.hasAttribute('hidden'))return;
+ const {theta,phi}=m.getCameraOrbit(),x=Math.sin(theta)>=0?1:-1,z=Math.cos(theta)>=0?1:-1,y=phi<Math.PI/2?1:-1;
+ const edges=[[[x,-1,z],[x,1,z],'H',size.y], [[-1,y,z],[1,y,z],'W',size.x],[[x,-y,-1],[x,-y,1],'D',size.z]];
+ let html='';
+ for(const [a,b,label,len] of edges){
+ const project=v=>m.queryHotspot('hotspot-'+v.join('_')).canvasPosition;
+ const p=project(a),q=project(b),cx=Math.max(42,Math.min(m.clientWidth-42,(p.x+q.x)/2)),cy=Math.max(15,Math.min(m.clientHeight-15,(p.y+q.y)/2));
+ html+='<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'"/><g transform="translate('+cx+' '+cy+')"><rect x="-40" y="-12" width="80" height="24"/><text y="4">'+label+' '+len.toFixed(2)+' m</text></g>';
+ }
+ lines.innerHTML=html;
+}
+m.addEventListener('load',()=>{
+ info.textContent='Fixed scale · 1:1 on supported phones';
+ size=m.getDimensions();center=m.getBoundingBoxCenter();
+ for(let x of [-1,1])for(let y of [-1,1])for(let z of [-1,1]){
+ let h=document.createElement('span');h.slot='hotspot-'+[x,y,z].join('_');
+ h.dataset.position=[center.x+x*size.x/2,center.y+y*size.y/2,center.z+z*size.z/2].map(n=>n+'m').join(' ');m.append(h)
+ }
+ requestAnimationFrame(()=>requestAnimationFrame(draw));m.addEventListener('camera-change',draw);
+ new ResizeObserver(()=>requestAnimationFrame(draw)).observe(m);
+},{once:true});
+</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js" onerror="fail()"></script>
+</body></html>
+
