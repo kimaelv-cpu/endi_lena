@@ -45,6 +45,7 @@ section:not(.hero){padding:10vw var(--g)}.story,#form,.gallery{grid-template-col
 #form h2{margin:20px 0}.tools{font-size:10px;padding:12px 8px}model-viewer{height:110vw}.gallery{margin-top:30px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.modes{display:grid;gap:12px;max-width:340px}.modes button{justify-content:flex-start;text-align:left;border:1px solid var(--cream);gap:16px;padding:13px 18px;font-size:16px}.modes em{display:block;font:normal 13px/1.6 Arial;letter-spacing:.03em}#smallAR{background:transparent;color:var(--cream)}#smallAR:hover{background:#086b70}#mini{position:absolute;inset:0;width:2px;height:2px;overflow:hidden;pointer-events:none;opacity:0}#mini[ar-status=session-started]{opacity:1;width:100%;height:100%;pointer-events:auto}
 </style></head>
 <body id="title">
 <header><a href="#title" class="brand">Elena Endiuskina</a><nav><a href="#place">The place</a><a href="#verb">The verb</a><a href="#form">The form</a><a href="#images">Images</a><a href="#codex">Codex</a></nav></header>
@@ -58,9 +59,9 @@ section:not(.hero){padding:10vw var(--g)}.story,#form,.gallery{grid-template-col
 <section class="story" id="verb"><span class="tag">02 / The verb</span><h2>To sit</h2><p>At the foot of the building, the wall curves out towards the street. Each bay offers a seat with the wall at your back and a view of the path. Two people can sit side by side or leave a bay between them.</p></section>
 <section id="form"><div><span class="tag">03 / The form</span><h2>One fold,<br>two uses</h2><p>On the upper floors, the ceramic surface curls around each window. At street level the same curve stretches down and turns out to form a seat.</p>
 <dl><div><dt>Height</dt><dd>18.00 m</dd></div><div><dt>Width</dt><dd>14.91 m</dd></div><div><dt>Depth</dt><dd>11.14 m</dd></div></dl>
-<button class="cta" id="ar"><svg viewBox="0 0 24 24"><path d="M2 8V2H8M16 2H22V8M22 16V22H16M8 22H2V16M12 5 18 9V16L12 19 6 16V9ZM6 9 12 12 18 9M12 12V19"/></svg>View in your space</button>
-<p id="info" role="status">Fixed scale · 1:1 on supported phones</p></div>
-<div class="stage">
+<div class="modes"><button class="cta" id="ar"><svg viewBox="0 0 24 24"><path d="M2 8V2H8M16 2H22V8M22 16V22H16M8 22H2V16M12 5 18 9V16L12 19 6 16V9ZM6 9 12 12 18 9M12 12V19"/></svg><span>View in your space<em>1:1 · 18 m · Outdoors</em></span></button><button class="cta" id="smallAR"><svg viewBox="0 0 24 24"><path d="M2 8V2H8M16 2H22V8M22 16V22H16M8 22H2V16M12 5 18 9V16L12 19 6 16V9ZM6 9 12 12 18 9M12 12V19"/></svg><span>View scale model<em>1:50 · 36 cm · Tabletop</em></span></button></div>
+<p id="info" role="status">Both AR modes use a fixed scale.</p></div>
+<div class="stage"><model-viewer id="mini" src="mini.glb" alt="Tabletop facade model" aria-hidden="true" tabindex="-1" interaction-prompt="none" ar ar-scale="fixed" ar-modes="webxr scene-viewer quick-look" ar-placement="floor"><span slot="ar-button" hidden></span></model-viewer>
 <model-viewer id="model" src="model.glb?v=18m" poster="two.webp" alt="Three-dimensional model of the folded ceramic façade" camera-controls camera-orbit="-32deg 74deg 115%" exposure="0.55" shadow-intensity="1" touch-action="pan-y" ar ar-scale="fixed" ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
 <span slot="ar-button" hidden></span><svg id="lines" aria-hidden="true"></svg></model-viewer>
 <div class="tools">Drag to rotate<button id="dims" aria-pressed="true">Hide dimensions</button><button id="reset">Reset view ↺</button></div></div></section>
@@ -72,13 +73,20 @@ section:not(.hero){padding:10vw var(--g)}.story,#form,.gallery{grid-template-col
 <script>
 const $=id=>document.getElementById(id), m=$('model'), lines=$('lines'), info=$('info');
 const fail=()=>info.textContent='The 3D model could not load. Check your connection and reload the page.';
-m.addEventListener('error',fail);
-$('ar').onclick=async()=>{
- if(!m.loaded){info.textContent='Wait for the 3D model to load, then tap again.';return}
- if(!m.canActivateAR){info.textContent='Open this page in Safari on an AR-capable iPhone or Chrome on an AR-capable Android phone.';return}
- try{await m.activateAR()}catch{info.textContent='AR could not start. Check camera access and try again.'}
-};
-m.addEventListener('ar-status',e=>{if(e.detail.status==='failed')info.textContent='AR is unavailable on this device.'});
+const mini=$('mini');
+for(const [viewer,button,name] of [[m,$('ar'),'Full size (18 m)'],[mini,$('smallAR'),'Tabletop (36 cm)']]){
+ let waiting=false,failed=false;
+ viewer.addEventListener('error',()=>{failed=true;if(waiting||viewer===m)fail()});
+ viewer.addEventListener('load',()=>{if(waiting){info.textContent=name+' is ready. Tap again to open AR.';waiting=false}});
+ button.onclick=async()=>{
+  if(failed)return fail();
+  if(!viewer.loaded){waiting=true;info.textContent='Loading '+name+'… Tap again when ready.';return}
+  if(!viewer.canActivateAR){info.textContent=name+' · Open this page in Safari on an AR-capable iPhone or Chrome on an AR-capable Android phone.';return}
+  info.textContent=name;
+  try{await viewer.activateAR()}catch{info.textContent='AR could not start. Check camera access and try again.'}
+ };
+ viewer.addEventListener('ar-status',e=>{if(e.detail.status==='failed')info.textContent='AR is unavailable on this device.'});
+}
 $('reset').onclick=()=>{if(m.loaded){m.cameraOrbit='-32deg 74deg 115%';m.cameraTarget='auto auto auto';m.fieldOfView='auto';m.jumpCameraToGoal()}};
 $('dims').onclick=()=>{let on=lines.toggleAttribute('hidden');$('dims').textContent=on?'Show dimensions':'Hide dimensions';$('dims').setAttribute('aria-pressed',String(!on));draw()};
 let size,center;
@@ -95,7 +103,7 @@ function draw(){
  lines.innerHTML=html;
 }
 m.addEventListener('load',()=>{
- info.textContent='Fixed scale · 1:1 on supported phones';
+
  size=m.getDimensions();center=m.getBoundingBoxCenter();
  for(let x of [-1,1])for(let y of [-1,1])for(let z of [-1,1]){
  let h=document.createElement('span');h.slot='hotspot-'+[x,y,z].join('_');
